@@ -118,10 +118,15 @@
 
   audio.addEventListener('loadedmetadata', function () {
     durs[durKey()] = audio.duration || 0;
-    if (pendingSeek && pendingSeek < (audio.duration || 0)) {
-      try { audio.currentTime = pendingSeek; } catch (e) {}
+    var t = pendingSeek;
+    if (t && t < (audio.duration || 0)) {
+      // Al retomar en otra página: si el servidor no admite peticiones Range (el CDN
+      // devuelve el mp3 entero con 200), asignar currentTime no salta y la pista
+      // empezaría de 0:00. withSeek detecta ese caso y usa el blob, que sí admite saltos.
+      withSeek(t, true);
+    } else {
+      pendingSeek = 0;
     }
-    pendingSeek = 0;
     emit();
   });
   audio.addEventListener('timeupdate', function () { persist(false); emit(); });
@@ -141,18 +146,27 @@
   // y entonces el navegador no puede saltar dentro de la canción (vuelve al 0:00).
   // Lo detectamos una vez y, si hace falta, cargamos la pista como blob, que sí admite saltos.
   var rangeOk = null;
-  function withSeek(tt) {
+  var lastBlob = null;
+  // Solo se olvida la intención de reanudar si play() funciona (si el autoplay está
+  // bloqueado, la reanuda el primer clic/tecla; ver restore()).
+  function resumePlay() { audio.play().then(function () { wantResume = false; }, noop); }
+  // hold = true: mientras se descarga el blob, pausa para no oír el principio de la pista.
+  function withSeek(tt, hold) {
     var src = audio.currentSrc || audio.src;
-    if (!src || src.indexOf('blob:') === 0 || rangeOk === true) { audio.currentTime = tt; return; }
+    var direct = function () { pendingSeek = 0; try { audio.currentTime = tt; } catch (e) {} };
+    if (!src || src.indexOf('blob:') === 0 || rangeOk === true) { direct(); return; }
     var go = function () {
-      if (rangeOk) { audio.currentTime = tt; return; }
-      var wasPlaying = !audio.paused;
+      if (rangeOk) { direct(); return; }
+      var wasPlaying = !audio.paused || (hold && wantResume);
+      if (hold && !audio.paused) { wantResume = true; audio.pause(); }
       fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
         if ((audio.currentSrc || audio.src) !== src) return;   // la pista cambió mientras tanto
         pendingSeek = tt;
-        audio.src = URL.createObjectURL(b);
-        if (wasPlaying) audio.play().catch(noop);
-      }).catch(function () { audio.currentTime = tt; });
+        if (lastBlob) URL.revokeObjectURL(lastBlob);
+        lastBlob = URL.createObjectURL(b);
+        audio.src = lastBlob;
+        if (wasPlaying && (!hold || wantResume)) resumePlay();
+      }).catch(function () { direct(); if (hold && wantResume) resumePlay(); });
     };
     if (rangeOk === false) { go(); return; }
     fetch(src, { headers: { Range: 'bytes=0-0' } })
