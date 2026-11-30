@@ -1,175 +1,176 @@
 <!DOCTYPE html>
-<html style="background:#0b0b0d">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<style>html,body{background:#0b0b0d;margin:0;}@view-transition{navigation:auto;}::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
+<title>Blog — Cupertino Corp</title>
+<meta name="description" content="Diario de Cupertino Corp.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/img/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>html,body{overscroll-behavior:none;}</style>
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
 <style>
-  *{box-sizing:border-box;}
-  html,body{margin:0;background:#0b0b0d;}
-  ::-webkit-scrollbar{width:0;height:0;}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @keyframes slideup{from{transform:translateY(22px)}to{transform:translateY(0)}}
-  @keyframes mpeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-  @keyframes mppulse{0%,100%{opacity:.45}50%{opacity:1}}
-  /* nav: las seis secciones caben en móvil sin scroll */
-  @media (max-width:640px){.cc-nav{overflow:visible!important;padding:5px!important;max-width:calc(100vw - 12px)!important;border-radius:14px!important;}.cc-nav>div{gap:0!important;}.cc-nav a{font-size:12px!important;padding:6px clamp(5px,2vw,9px)!important;border-radius:8px!important;}}
+  @keyframes bl-slideup{from{transform:translateY(22px)}to{transform:none}}
+  .bl-list{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,1.6vw,18px);margin:0;padding:40px var(--gutter) 90px;list-style:none;}
+  .bl-card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:none;border-radius:14px;overflow:hidden;color:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 40px rgba(0,0,0,.4);transition:transform .3s var(--ease-out);}
+  @media (prefers-reduced-motion:no-preference){.bl-card:hover{transform:translateY(-4px);}}
+  .bl-img{position:relative;display:block;height:172px;overflow:hidden;}
+  .bl-img img{display:block;width:100%;height:100%;object-fit:cover;}
+  .bl-img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,20,24,.6));}
+  .bl-body{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;}
+  .bl-meta{display:flex;justify-content:space-between;align-items:center;font:400 11px var(--font);letter-spacing:.06em;color:var(--text-4);}
+  .bl-title{font:400 12px/1.5 var(--font);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);}
+  .bl-ex{font:400 12.5px/1.7 var(--font);color:var(--text-3);}
+  .bl-more{display:flex;align-items:center;gap:8px;margin-top:4px;font:500 11px var(--font);letter-spacing:.06em;color:rgba(255,255,255,.7);}
+
+  /* lector: dialog modal que hace scroll por dentro */
+  dialog.bl-reader{overflow-y:auto;}
+  dialog.bl-reader[open]{display:block;}
+  .bl-rbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 18px;background:rgba(12,12,14,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+  .bl-article{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(20px,5vw,32px) 100px;}
+  @media (prefers-reduced-motion:no-preference){.bl-article{animation:bl-slideup .4s var(--ease-out) both;}}
+  .bl-article h1{margin:0 0 28px;font:400 clamp(15px,2vw,19px)/1.4 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);}
+  .bl-article > img{display:block;width:100%;height:auto;margin-bottom:30px;border:1px solid rgba(255,255,255,.1);border-radius:8px;}
+  .bl-article p{margin:0 0 20px;font:400 15px/1.6 var(--font);color:var(--text-3);text-wrap:pretty;}
+  .bl-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--hairline);}
+  .bl-pager .cc-iconbtn{background:none;border:1px solid rgba(255,255,255,.2);}
 </style>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
-<div style="position:relative;min-height:100dvh;background:#0b0b0d;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;overflow-x:clip;">
+<div class="cc-page">
 
-  <div style="position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none;">
-    <img src="assets/img/bg-audio-poster.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;">
-    <div style="position:absolute;inset:0;background:radial-gradient(130% 100% at 30% -10%,rgba(0,0,0,.2),rgba(0,0,0,.82) 80%);"></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:clamp(34px,4vw,48px) clamp(34px,4vw,48px);"></div>
+  <div class="cc-backdrop" aria-hidden="true">
+    <img src="assets/img/bg-audio-poster.jpg" alt="" decoding="async">
+    <div class="cc-vignette"></div>
+    <div class="cc-grid"></div>
   </div>
-  <div style="position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent);pointer-events:none;z-index:0;"></div>
+  <div class="cc-glow" aria-hidden="true"></div>
 
-  <!-- ===== NAV ===== -->
-  <div class="cc-nav" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 28px);display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:7px 8px;border-radius:16px;background:var(--glass,rgba(20,20,24,.5));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 48px rgba(0,0,0,.22);border:none;">
-    <div style="display:flex;flex-wrap:nowrap;gap:6px;flex:none;white-space:nowrap;">
-      <a href="Cupertinocorp Home.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Inicio</a>
-      <a href="Feed.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Feed</a>
-      <a href="Photography.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Imágenes</a>
-      <a href="Audio.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Sonidos</a>
-      <a href="Expo.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Expo</a>
-      <a href="Blog.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#0b0b0c;text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;background:var(--accent,#d0d0d2);">Blog</a>
-    </div>
-  </div>
+  <nav class="cc-nav cc-noscrollbar" aria-label="Principal">
+    <a href="Cupertinocorp Home.dc.html">Inicio</a>
+    <a href="Feed.dc.html">Feed</a>
+    <a href="Photography.dc.html">Imágenes</a>
+    <a href="Audio.dc.html">Sonidos</a>
+    <a href="Expo.dc.html">Expo</a>
+    <a href="Blog.dc.html" aria-current="page">Blog</a>
+  </nav>
 
-  <!-- ===== HEADER ===== -->
-  <div style="position:relative;z-index:1;padding:108px clamp(18px,5vw,64px) 0;">
-    <div style="display:flex;align-items:baseline;gap:16px;">
-      <h1 style="margin:0;font:600 clamp(28px,3.2vw,44px)/1.05 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;">Blog</h1>
-    </div>
-  </div>
+  <main>
+    <header class="cc-header"><h1 class="cc-h1">Blog</h1></header>
 
-  <!-- ===== ENTRY LIST ===== -->
-  <div style="position:relative;z-index:1;padding:40px clamp(18px,5vw,64px) 90px;">
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,1.6vw,18px);">
+    <ul class="bl-list">
       <sc-for list="{{ posts }}" as="p" hint-placeholder-count="8">
-        <div onClick="{{ p.onOpen }}" style="display:flex;flex-direction:column;border-radius:14px;overflow:hidden;cursor:pointer;background:rgba(20,20,24,.5);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 12px 40px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s;border:none;" style-hover="transform:translateY(-4px);">
-          <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}">
-            <div style="position:relative;height:172px;overflow:hidden;">
-              <img src="{{ p.img }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-              <div style="position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,20,24,.6));"></div>
-            </div>
-          </sc-if>
-          <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.5;">
-              <span>{{ p.dateLabel }}</span><span>{{ p.code }}</span>
-            </div>
-            <div style="font:400 12px/1.5 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.88;">{{ p.title }}</div>
-            <div style="font:400 12.5px/1.7 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.6;">{{ p.excerpt }}</div>
-            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font:500 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.7;">LEER <span style="opacity:.6;">→</span></div>
-          </div>
-        </div>
+        <li>
+          <button type="button" class="bl-card cc-glass" onClick="{{ p.onOpen }}">
+            <sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}">
+              <span class="bl-img"><img src="{{ p.img }}" alt="" loading="lazy" decoding="async"></span>
+            </sc-if>
+            <span class="bl-body">
+              <span class="bl-meta"><time dateTime="{{ p.date }}">{{ p.dateLabel }}</time><span>{{ p.code }}</span></span>
+              <span class="bl-title">{{ p.title }}</span>
+              <span class="bl-ex">{{ p.excerpt }}</span>
+              <span class="bl-more" aria-hidden="true">LEER <span style="opacity:.6;">→</span></span>
+            </span>
+          </button>
+        </li>
       </sc-for>
-    </div>
-  </div>
+    </ul>
+  </main>
 
-  <!-- ===== READER OVERLAY ===== -->
+  <!-- ===== LECTOR (dialog modal nativo) ===== -->
   <sc-if value="{{ readerOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.82);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);overflow-y:auto;border:none;">
-      <div style="position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,40px);background:rgba(12,12,14,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:none;">
-        <span style="font:500 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.6;">{{ rDate }}</span>
-        <button onClick="{{ close }}" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;">✕</button>
+    <dialog class="cc-viewer bl-reader" ref="{{ dialogRef }}" aria-labelledby="bl-rtitle">
+      <div class="bl-rbar">
+        <time class="cc-meta" style="letter-spacing:.06em;color:var(--text-3);" dateTime="{{ rDateIso }}">{{ rDate }}</time>
+        <button type="button" class="cc-iconbtn" onClick="{{ close }}" aria-label="Cerrar entrada"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
-      <div style="max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(20px,5vw,32px) 100px;animation:slideup .4s cubic-bezier(.2,.7,.2,1) both;">
-        <div style="font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.45;margin-bottom:16px;">CUPERTINO.CORP — DIARIO</div>
-        <h1 style="font:400 clamp(15px,2vw,19px)/1.4 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0 0 28px;">{{ rTitle }}</h1>
-        {{ rImgEl }}
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <sc-for list="{{ rParas }}" as="para" hint-placeholder-count="2">
-            <p style="margin:0;font:400 15px/1.55 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0em;color:rgba(255,255,255,.55);">{{ para.text }}</p>
-          </sc-for>
-        </div>
-        <div style="margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <button onClick="{{ prevPost }}" aria-label="Anterior" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;font:400 14px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;border-radius:50%;">←</button>
-          <button onClick="{{ nextPost }}" aria-label="Siguiente" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;font:400 14px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;border-radius:50%;">→</button>
-        </div>
-      </div>
-    </div>
+      <article class="bl-article">
+        <p class="cc-meta" style="margin:0 0 16px;letter-spacing:.06em;">CUPERTINO.CORP — DIARIO</p>
+        <h1 id="bl-rtitle">{{ rTitle }}</h1>
+        <sc-if value="{{ rImg }}" hint-placeholder-val="{{ false }}"><img src="{{ rImg }}" alt=""></sc-if>
+        <sc-for list="{{ rParas }}" as="para" hint-placeholder-count="2">
+          <p>{{ para.text }}</p>
+        </sc-for>
+        <nav class="bl-pager" aria-label="Entradas">
+          <button type="button" class="cc-iconbtn" onClick="{{ prevPost }}" aria-label="Entrada anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+          <button type="button" class="cc-iconbtn" onClick="{{ nextPost }}" aria-label="Entrada siguiente"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        </nav>
+      </article>
+    </dialog>
   </sc-if>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
+const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+// "2026-09-11" -> "11 SEP 2026". Si la fecha no tiene ese formato se muestra tal cual.
+const fmtDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+  return m ? parseInt(m[3], 10) + ' ' + MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1] : String(d || '');
+};
+
 class Component extends DCLogic {
   state = { readerOpen: false, idx: 0 };
-
-  // El contenido se carga desde content/blog.json (editable con el CMS).
-  posts = [];
-
-  MONTHS = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  posts = [];   // se carga desde content/blog.json (editable con el CMS)
 
   async componentDidMount() {
     try {
-      const res = await fetch('content/blog.json', { cache: 'no-store' });
+      const res = await fetch('content/blog.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       this.posts = (data.posts || []).map(p => ({
         date: p.date,
         title: p.title,
-        img: p.img || null,
+        img: p.img || '',
         paras: String(p.body || '').split(/\n\n+/).map(s => s.trim()).filter(Boolean),
       }));
       this.forceUpdate();
     } catch (e) { console.warn('blog data load failed', e); }
-    this._key = (e) => { if (this.state.readerOpen && e.key === 'Escape') this.close(); };
-    window.addEventListener('keydown', this._key);
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this._key); }
 
-  fmtDate(d) {
-    const [y, m, day] = d.split('-');
-    return parseInt(day, 10) + ' ' + this.MONTHS[parseInt(m, 10) - 1] + ' ' + y;
-  }
-  open = (i) => { this.setState({ readerOpen: true, idx: i }); document.body.style.overflow = 'hidden'; };
-  close = () => { this.setState({ readerOpen: false }); document.body.style.overflow = ''; };
-  nextPost = () => { this.setState(s => ({ idx: (s.idx + 1) % this.posts.length })); window.scrollTo({ top: 0 }); };
-  prevPost = () => { this.setState(s => ({ idx: (s.idx - 1 + this.posts.length) % this.posts.length })); window.scrollTo({ top: 0 }); };
+  dialogRef = (el) => {
+    if (!el || el === this._dlg) { this._dlg = el || null; return; }
+    this._dlg = el;
+    el.addEventListener('close', () => { if (this.state.readerOpen) this.setState({ readerOpen: false }); });
+    if (!el.open) el.showModal();
+  };
+  open = (i) => this.setState({ readerOpen: true, idx: i });
+  close = () => { if (this._dlg && this._dlg.open) this._dlg.close(); else this.setState({ readerOpen: false }); };
+  // Al cambiar de entrada se vuelve al principio del lector (antes se desplazaba la página de detrás).
+  go = (d) => {
+    const n = this.posts.length;
+    if (!n) return;
+    this.setState(s => ({ idx: (s.idx + d + n) % n }), () => { if (this._dlg) this._dlg.scrollTo({ top: 0 }); });
+  };
+  nextPost = () => this.go(1);
+  prevPost = () => this.go(-1);
 
   renderVals() {
     const { readerOpen, idx } = this.state;
+    const n = this.posts.length;
     const posts = this.posts.map((p, i) => {
       const first = p.paras[0] || '';
       return {
-        title: p.title, img: p.img, dateLabel: this.fmtDate(p.date),
-        code: 'N' + String(this.posts.length - i).padStart(2, '0'),
-        excerpt: first.slice(0, 116) + (first.length > 116 ? '…' : ''),
+        title: p.title, img: p.img, date: p.date, dateLabel: fmtDate(p.date),
+        code: 'N' + String(n - i).padStart(2, '0'),
+        excerpt: first.length > 116 ? first.slice(0, 116).trimEnd() + '…' : first,
         onOpen: () => this.open(i),
       };
     });
-    // posts arrives async from content/blog.json, so renderVals runs at least
-    // once with an empty list before the fetch resolves.
-    if (!this.posts.length) {
-      return {
-        posts,
-        countLabel: '00 ENTRADAS',
-        readerOpen: false,
-        rTitle: '', rDate: '', rImgEl: null, rParas: [],
-        close: this.close, nextPost: this.nextPost, prevPost: this.prevPost,
-      };
-    }
-    const cur = this.posts[idx];
+    const cur = this.posts[idx] || null;
     return {
       posts,
-      countLabel: String(this.posts.length).padStart(2, '0') + ' ENTRADAS',
-      readerOpen,
-      rTitle: cur.title, rDate: this.fmtDate(cur.date),
-      rImgEl: (readerOpen && cur.img) ? React.createElement('img', { src: cur.img, alt: '', style: { width: '100%', borderRadius: '8px', border: '1px solid rgba(255,255,255,.1)', marginBottom: '30px', display: 'block' } }) : null,
-      rParas: cur.paras.map(t => ({ text: t })),
+      readerOpen: readerOpen && !!cur,
+      dialogRef: this.dialogRef,
+      rTitle: cur ? cur.title : '', rDate: cur ? fmtDate(cur.date) : '', rDateIso: cur ? cur.date : '',
+      rImg: cur ? cur.img : '',
+      rParas: cur ? cur.paras.map(t => ({ text: t })) : [],
       close: this.close, nextPost: this.nextPost, prevPost: this.prevPost,
     };
   }

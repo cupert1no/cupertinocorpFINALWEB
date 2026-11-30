@@ -1,115 +1,124 @@
 <!DOCTYPE html>
-<html style="background:#0b0b0d">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<style>html,body{background:#0b0b0d;margin:0;}@view-transition{navigation:auto;}::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
+<title>Imágenes — Cupertino Corp</title>
+<meta name="description" content="Series fotográficas de Cupertino Corp: Business Opportunities, The Vectoralist, Dispositivo y más.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/img/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>html,body{overscroll-behavior:none;}</style>
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
 <style>
-  *{box-sizing:border-box;}
-  html,body{margin:0;background:#0b0b0d;}
-  ::-webkit-scrollbar{width:0;height:0;}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @keyframes mpeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-  @keyframes mppulse{0%,100%{opacity:.45}50%{opacity:1}}
-  /* nav: las seis secciones caben en móvil sin scroll */
-  @media (max-width:640px){.cc-nav{overflow:visible!important;padding:5px!important;max-width:calc(100vw - 12px)!important;border-radius:14px!important;}.cc-nav>div{gap:0!important;}.cc-nav a{font-size:12px!important;padding:6px clamp(5px,2vw,9px)!important;border-radius:8px!important;}}
+  /* ===== filtros ===== */
+  .ph-filters{position:sticky;top:80px;z-index:40;padding:26px var(--gutter) 14px;}
+  .ph-chips{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;max-width:100%;padding:7px;overflow-x:auto;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.45);vertical-align:top;}
+  .ph-chip{flex:none;padding:8px 14px;border:none;border-radius:9px;background:transparent;color:rgba(255,255,255,.62);font:500 11px var(--font);letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:color .2s ease,background-color .2s ease;}
+  .ph-chip:hover{color:#fff;}
+  .ph-chip[aria-pressed="true"]{background:var(--accent,var(--accent-default));color:var(--ink);}
+
+  /* ===== galería (masonry por columnas reales) ===== */
+  .ph-gallery{position:relative;z-index:1;padding:8px var(--gutter) 120px;}
+  .ph-cols{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,18px);}
+  .ph-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px);margin:0;padding:0;list-style:none;}
+  .ph-tile{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden;background:var(--surface);color:inherit;text-align:left;cursor:zoom-in;}
+  .ph-tile img{display:block;width:100%;height:auto;object-fit:cover;background:var(--surface);transition:opacity .55s ease,transform .5s var(--ease-out);}
+  @media (prefers-reduced-motion:no-preference){.ph-tile:hover img{transform:scale(1.04);}}
+  .ph-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity .2s;font:500 11px var(--font);letter-spacing:.01em;}
+  .ph-tile:is(:hover,:focus-visible) .ph-cap{opacity:1;}
+  @media (hover:none){.ph-cap{opacity:1;}}
+  .ph-cap span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ph-cap span:last-child{flex:none;font-weight:400;letter-spacing:.04em;color:rgba(255,255,255,.7);}
+
+  /* ===== visor ===== */
+  .ph-vbar{border-bottom:1px solid rgba(255,255,255,.1);}
+  .ph-vinfo{flex:none;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding:16px clamp(16px,4vw,40px) max(20px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);background:rgba(12,12,14,.5);}
+  .ph-vinfo h2{margin:0;font:600 20px var(--font);letter-spacing:.01em;}
+  .ph-vinfo p{flex:1;min-width:200px;max-width:680px;margin:0;font:400 12px/1.6 var(--font);color:var(--text-3);}
+  .ph-viewer .cc-viewer-stage{padding:clamp(14px,3vw,40px);}
+  .ph-viewer .cc-viewer-stage img{border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
 </style>
-<script src="assets/radio.js?v=3"></script>
+<script src="assets/radio.js?v=4"></script>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
-<div style="position:relative;min-height:100dvh;background:#0b0b0d;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;overflow-x:clip;">
+<div class="cc-page" style="--accent:{{ accent }};">
 
-  <!-- ambient grid + glow -->
-  <div style="position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none;">
-    <img src="assets/img/bg-audio-poster.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;">
-    <div style="position:absolute;inset:0;background:radial-gradient(130% 100% at 30% -10%,rgba(0,0,0,.2),rgba(0,0,0,.82) 80%);"></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:clamp(34px,4vw,48px) clamp(34px,4vw,48px);"></div>
+  <div class="cc-backdrop" aria-hidden="true">
+    <img src="assets/img/bg-audio-poster.jpg" alt="" decoding="async">
+    <div class="cc-vignette"></div>
+    <div class="cc-grid"></div>
   </div>
-  <div style="position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent);pointer-events:none;z-index:0;"></div>
+  <div class="cc-glow" aria-hidden="true"></div>
 
-  <!-- ===== NAV ===== -->
-  <div class="cc-nav" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 28px);display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:7px 8px;border-radius:16px;background:var(--glass,rgba(20,20,24,.5));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 48px rgba(0,0,0,.22);border:none;">
-    <div style="display:flex;flex-wrap:nowrap;gap:6px;flex:none;white-space:nowrap;">
-      <a href="Cupertinocorp Home.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Inicio</a>
-      <a href="Feed.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Feed</a>
-      <a href="Photography.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#0b0b0c;text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;background:var(--accent,#d0d0d2);">Imágenes</a>
-      <a href="Audio.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Sonidos</a>
-      <a href="Expo.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Expo</a>
-      <a href="Blog.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Blog</a>
+  <nav class="cc-nav cc-noscrollbar" aria-label="Principal">
+    <a href="Cupertinocorp Home.dc.html">Inicio</a>
+    <a href="Feed.dc.html">Feed</a>
+    <a href="Photography.dc.html" aria-current="page">Imágenes</a>
+    <a href="Audio.dc.html">Sonidos</a>
+    <a href="Expo.dc.html">Expo</a>
+    <a href="Blog.dc.html">Blog</a>
+  </nav>
+
+  <main>
+    <header class="cc-header">
+      <h1 class="cc-h1">Imágenes</h1>
+    </header>
+
+    <!-- filtros por proyecto -->
+    <div class="ph-filters">
+      <div class="ph-chips cc-glass cc-noscrollbar" role="group" aria-label="Filtrar por proyecto">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <button type="button" class="ph-chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.onSel }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
     </div>
-  </div>
 
-  <!-- ===== HEADER ===== -->
-  <div style="position:relative;z-index:1;padding:108px clamp(18px,5vw,64px) 0;">
-    <div style="display:flex;align-items:baseline;gap:16px;">
-      <h1 style="margin:0;font:600 clamp(28px,3.2vw,44px)/1.05 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;">Imágenes</h1>
+    <!-- galería -->
+    <div class="ph-gallery">
+      <div class="ph-cols" ref="{{ galleryRef }}">
+        <sc-for list="{{ columns }}" as="col" hint-placeholder-count="3">
+          <ul class="ph-col">
+            <sc-for list="{{ col }}" as="g" hint-placeholder-count="4">
+              <li>
+                <button type="button" class="ph-tile" onClick="{{ g.onOpen }}" aria-label="{{ g.label }}">
+                  <img src="{{ g.src }}" alt="" loading="lazy" decoding="async" width="{{ g.w }}" height="{{ g.h }}" onLoad="{{ g.onLoad }}" ref="{{ g.ref }}">
+                  <span class="ph-cap" aria-hidden="true"><span>{{ g.title }}</span><span>{{ g.code }}</span></span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-for>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <!-- ===== FILTER BAR ===== -->
-  <div style="position:sticky;top:80px;z-index:40;padding:26px clamp(18px,5vw,64px) 14px;">
-    <div style="display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:7px;border-radius:15px;background:rgba(20,20,24,.5);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 40px rgba(0,0,0,.45);max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;vertical-align:top;border:none;">
-      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
-        <button onClick="{{ c.onSel }}" style="position:relative;flex:none;background:none;border:none;cursor:pointer;font:500 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;padding:8px 14px;border-radius:9px;white-space:nowrap;color:{{ c.color }};background:{{ c.bg }};">{{ c.label }}</button>
-      </sc-for>
-    </div>
-  </div>
-
-  <!-- ===== GALLERY (masonry) ===== -->
-  <div style="position:relative;z-index:1;padding:8px clamp(18px,5vw,64px) 90px;">
-    <div ref="{{ galleryRef }}" style="display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,18px);">
-      <sc-for list="{{ columns }}" as="col" hint-placeholder-count="3">
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px);">
-          <sc-for list="{{ col }}" as="g" hint-placeholder-count="4">
-            <div onClick="{{ g.onOpen }}" style="border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.08);position:relative;background:#141417;">
-              <img src="{{ g.src }}" alt="{{ g.title }}" loading="lazy" onLoad="{{ g.onLoad }}" ref="{{ g.ref }}" style="display:block;width:100%;aspect-ratio:{{ g.aspect }};object-fit:cover;background:#141417;transition:opacity .55s ease,transform .5s cubic-bezier(.2,.7,.2,1);" style-hover="transform:scale(1.04);">
-              <div style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity .2s;" style-hover="opacity:1;">
-                <span style="font:500 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ g.title }}</span>
-                <span style="font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.6;letter-spacing:.04em;flex:none;">{{ g.code }}</span>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-
-  <!-- ===== FULLSCREEN VIEWER ===== -->
+  <!-- visor a pantalla completa: <dialog> modal nativo (Esc, foco atrapado, página inerte) -->
   <sc-if value="{{ viewerOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:rgba(8,8,10,.78);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);animation:fadein .25s ease both;border:none;">
-      <!-- viewer top bar -->
-      <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid rgba(255,255,255,.1);">
-        <div style="flex:1;font:500 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.6;">{{ vProject }}</div>
-        <div style="flex:none;display:flex;align-items:center;gap:14px;">
-          <button onClick="{{ vPrev }}" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">◀</button>
-          <div style="font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.04em;opacity:.5;min-width:64px;text-align:center;">{{ vCounter }}</div>
-          <button onClick="{{ vNext }}" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">▶</button>
+    <dialog class="cc-viewer ph-viewer" ref="{{ dialogRef }}" aria-labelledby="ph-vtitle">
+      <div class="cc-viewer-bar ph-vbar">
+        <div class="cc-meta" style="letter-spacing:.06em;color:var(--text-3);">{{ vProject }}</div>
+        <div class="cc-viewer-nav">
+          <button type="button" class="cc-iconbtn" onClick="{{ vPrev }}" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+          <div class="cc-meta" style="min-width:64px;text-align:center;" aria-live="polite">{{ vCounter }}</div>
+          <button type="button" class="cc-iconbtn" onClick="{{ vNext }}" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
         </div>
-        <div style="flex:1;display:flex;justify-content:flex-end;">
-          <button onClick="{{ close }}" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;">✕</button>
-        </div>
+        <div><button type="button" class="cc-iconbtn" onClick="{{ close }}" aria-label="Cerrar visor"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
       </div>
-      <!-- viewer image -->
-      <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:clamp(14px,3vw,40px);">
-{{ vImg }}
+      <div class="cc-viewer-stage">
+        <img src="{{ vSrc }}" alt="{{ vTitle }}">
       </div>
-      <!-- viewer info -->
-      <div style="flex:none;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding:16px clamp(16px,4vw,40px) max(20px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);background:rgba(12,12,14,.5);">
-        <span style="font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:20px;letter-spacing:.01em;">{{ vTitle }}</span>
-        <span style="font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.5;letter-spacing:.04em;">{{ vDate }}</span>
-        <span style="flex:1;min-width:200px;font:400 12px/1.6 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.55;max-width:680px;">{{ vDesc }}</span>
+      <div class="ph-vinfo">
+        <h2 id="ph-vtitle">{{ vTitle }}</h2>
+        <span class="cc-meta">{{ vDate }}</span>
+        <p>{{ vDesc }}</p>
       </div>
-    </div>
+    </dialog>
   </sc-if>
 
 </div>
@@ -118,38 +127,39 @@
 <script type="text/x-dc" data-dc-script data-props="{
   &quot;accent&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Silver&quot;, &quot;options&quot;: [&quot;Silver&quot;, &quot;Nothing red&quot;, &quot;None&quot;], &quot;tsType&quot;: &quot;string&quot; }
 }">
+const pad = (n) => String(n).padStart(2, '0');
+
 class Component extends DCLogic {
   state = { filter: 'all', projects: null, images: [], viewerOpen: false, vIdx: 0, colCount: 3 };
 
   async componentDidMount() {
-    try {
-      // El contenido se carga desde content/photography.json (editable con el CMS).
-      const res = await fetch('content/photography.json', { cache: 'no-store' });
-      const d = await res.json();
-      const projects = {};
-      (d.projects || []).slice()
-        .sort((a, b) => (a.order || 0) - (b.order || 0))
-        .forEach(p => { projects[p.key] = { label: p.label, description: p.description, order: p.order }; });
-      const images = (d.images || []).map(i => ({ ...i, aspect: Number(i.aspect) || 1.5 }));
-      this.setState({ projects, images });
-    } catch (e) { console.warn('data load failed', e); }
     this._key = (e) => {
       if (!this.state.viewerOpen) return;
-      if (e.key === 'Escape') this.close();
-      else if (e.key === 'ArrowRight') this.vNext();
+      if (e.key === 'ArrowRight') this.vNext();
       else if (e.key === 'ArrowLeft') this.vPrev();
     };
     window.addEventListener('keydown', this._key);
+    try {
+      // El contenido se carga desde content/photography.json (editable con el CMS).
+      const res = await fetch('content/photography.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+      const projects = new Map(
+        (d.projects || [])
+          .toSorted((a, b) => (a.order || 0) - (b.order || 0))
+          .map(p => [p.key, { label: p.label, description: p.description }])
+      );
+      const images = (d.images || []).map(i => ({ ...i, aspect: Number(i.aspect) || 1.5 }));
+      this.setState({ projects, images });
+    } catch (e) { console.warn('photography data load failed', e); }
   }
   componentWillUnmount() {
     window.removeEventListener('keydown', this._key);
     if (this._ro) this._ro.disconnect();
   }
 
-  // Callback ref on the gallery container: measures its width with a
-  // ResizeObserver so the column count tracks the CSS clamp(200px,22vw,300px)
-  // that used to live in .gallery-cols, without relying on CSS `columns`
-  // (which was leaving one column visibly shorter than the rest).
+  // Mide el contenedor con ResizeObserver para decidir cuántas columnas caben
+  // (objetivo ~clamp(200px,22vw,300px) por columna; una sola en móvil).
   galleryRef = (node) => {
     if (this._galleryEl === node) return;
     if (this._ro) this._ro.disconnect();
@@ -163,13 +173,13 @@ class Component extends DCLogic {
   recalcCols = () => {
     const el = this._galleryEl;
     if (!el) return;
-    if (window.innerWidth <= 640) {
-      if (this.state.colCount !== 1) this.setState({ colCount: 1 });
-      return;
+    const vw = window.innerWidth;
+    let n = 1;
+    if (vw > 640) {
+      const target = Math.min(300, Math.max(200, vw * 0.22));
+      const gap = Math.min(18, Math.max(10, vw * 0.014));
+      n = Math.max(1, Math.floor((el.clientWidth + gap) / (target + gap)));
     }
-    const target = Math.min(300, Math.max(200, window.innerWidth * 0.22));
-    const gap = Math.min(18, Math.max(10, window.innerWidth * 0.014));
-    const n = Math.max(1, Math.floor((el.clientWidth + gap) / (target + gap)));
     if (n !== this.state.colCount) this.setState({ colCount: n });
   };
 
@@ -179,76 +189,75 @@ class Component extends DCLogic {
   }
 
   setFilter = (f) => this.setState({ filter: f });
-  // Dissolve each photo in once it has decoded, driven entirely on the DOM node so
-  // it never loops and is never reset by a re-render (opening the viewer, filtering).
+
+  // Cada foto aparece con un fundido al decodificarse; se gestiona en el nodo
+  // para que ningún re-render (filtrar, abrir el visor) lo repita.
   imgReveal = (node) => {
     if (!node || node.dataset.seen) return;
     node.dataset.seen = '1';
-    // Cached/already-decoded images appear instantly; the rest fade in on load.
     node.style.opacity = (node.complete && node.naturalWidth > 0) ? '1' : '0';
   };
   imgLoaded = (e) => { e.currentTarget.style.opacity = '1'; };
-  open = (i) => { this.setState({ viewerOpen: true, vIdx: i }); document.body.style.overflow = 'hidden'; };
-  close = () => { this.setState({ viewerOpen: false }); document.body.style.overflow = ''; };
-  vNext = () => this.setState(s => ({ vIdx: (s.vIdx + 1) % this.shownList.length }));
-  vPrev = () => this.setState(s => ({ vIdx: (s.vIdx - 1 + this.shownList.length) % this.shownList.length }));
+
+  // ----- visor -----
+  dialogRef = (el) => {
+    if (!el || el === this._dlg) { this._dlg = el || null; return; }
+    this._dlg = el;
+    el.addEventListener('close', () => { if (this.state.viewerOpen) this.setState({ viewerOpen: false }); });
+    if (!el.open) el.showModal();
+  };
+  open = (i) => this.setState({ viewerOpen: true, vIdx: i });
+  close = () => { if (this._dlg && this._dlg.open) this._dlg.close(); else this.setState({ viewerOpen: false }); };
+  step = (d) => this.setState(s => {
+    const n = this.shownList.length;
+    return n ? { vIdx: (s.vIdx + d + n) % n } : null;
+  });
+  vNext = () => this.step(1);
+  vPrev = () => this.step(-1);
 
   renderVals() {
     const accentMap = { 'Silver': '#d0d0d2', 'Nothing red': '#ff3b30', 'None': 'rgba(255,255,255,0.88)' };
     const accent = accentMap[this.props.accent] ?? '#d0d0d2';
-    const { filter, projects, viewerOpen, vIdx } = this.state;
+    const { filter, projects, viewerOpen, vIdx, colCount } = this.state;
     const shown = this.shownList;
 
-    const projEntries = projects ? Object.entries(projects).sort((a, b) => a[1].order - b[1].order) : [];
-    const chips = [{ key: 'all', label: 'Todo' }, ...projEntries.map(([k, p]) => ({ key: k, label: p.label }))]
-      .map(c => ({
-        label: c.label,
-        onSel: () => this.setFilter(c.key),
-        color: filter === c.key ? '#0b0b0c' : 'rgba(255,255,255,.55)',
-        bg: filter === c.key ? accent : 'transparent',
-      }));
+    const chips = [{ key: 'all', label: 'Todo' }, ...[...(projects || new Map())].map(([k, p]) => ({ key: k, label: p.label }))]
+      .map(c => ({ label: c.label, pressed: String(filter === c.key), onSel: () => this.setFilter(c.key) }));
 
-    const shownVals = shown.map((g, i) => ({
-      src: g.src, title: g.title, code: g.date,
-      aspect: g.aspect || 1,
-      onLoad: this.imgLoaded,
-      ref: this.imgReveal,
-      onOpen: () => this.open(i),
-    }));
-
-    // Distribute the flat list into `colCount` real columns, each item going
-    // into the shortest column so far (true masonry, not CSS `columns`, which
-    // "balances" using an estimated target height and can leave one column
-    // clearly shorter than the rest once break-inside:avoid kicks in).
-    const colCount = this.state.colCount;
-    const gap = Math.min(18, Math.max(10, (typeof window !== 'undefined' ? window.innerWidth : 1200) * 0.014));
-    const colPx = this._galleryEl
-      ? (this._galleryEl.clientWidth - gap * (colCount - 1)) / colCount
-      : 300;
+    // Reparte la lista en columnas reales, cada foto en la columna más baja
+    // (masonry de verdad; CSS `columns` dejaba una columna visiblemente más corta).
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1200;
+    const gap = Math.min(18, Math.max(10, vw * 0.014));
+    const colPx = this._galleryEl ? (this._galleryEl.clientWidth - gap * (colCount - 1)) / colCount : 300;
     const colHeights = new Array(colCount).fill(0);
     const columns = Array.from({ length: colCount }, () => []);
-    shownVals.forEach((g) => {
-      let idx = 0;
-      for (let i = 1; i < colHeights.length; i++) if (colHeights[i] < colHeights[idx]) idx = i;
-      columns[idx].push(g);
-      colHeights[idx] += (colPx / (g.aspect || 1)) + gap;
+    shown.forEach((g, i) => {
+      const aspect = g.aspect || 1;
+      let c = 0;
+      for (let k = 1; k < colCount; k++) if (colHeights[k] < colHeights[c]) c = k;
+      columns[c].push({
+        src: g.src, title: g.title, code: g.date,
+        label: 'Ampliar ' + (g.title || 'imagen'),
+        // width/height reservan el hueco antes de cargar (sin saltos de maquetación)
+        w: 1000, h: Math.round(1000 / aspect),
+        onLoad: this.imgLoaded, ref: this.imgReveal,
+        onOpen: () => this.open(i),
+      });
+      colHeights[c] += colPx / aspect + gap;
     });
 
     const cur = shown[vIdx] || {};
-    const curProj = projects && cur.project ? projects[cur.project] : null;
+    const curProj = projects && cur.project ? projects.get(cur.project) : null;
 
     return {
-      accent,
-      chips,
+      accent, chips, columns,
       galleryRef: this.galleryRef,
-      columns,
-      countLabel: this.state.images.length ? String(this.state.images.length).padStart(2, '0') + ' FRAMES' : '— FRAMES',
-      viewerOpen,
-      vImg: (viewerOpen && cur.src) ? React.createElement('img', { src: cur.src, alt: cur.title || '', style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 30px 80px rgba(0,0,0,.6)' } }) : null,
-      vTitle: cur.title, vDate: cur.date,
+      viewerOpen: viewerOpen && !!cur.src,
+      dialogRef: this.dialogRef,
+      vSrc: cur.src || '', vTitle: cur.title || '', vDate: cur.date || '',
       vProject: curProj ? curProj.label.toUpperCase() : '',
       vDesc: curProj ? curProj.description : '',
-      vCounter: shown.length ? String(vIdx + 1).padStart(2, '0') + ' / ' + String(shown.length).padStart(2, '0') : '',
+      vCounter: shown.length ? pad(vIdx + 1) + ' / ' + pad(shown.length) : '',
       close: this.close, vNext: this.vNext, vPrev: this.vPrev,
     };
   }

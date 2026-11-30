@@ -1,61 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab — Cupertino Corp</title>
+<meta name="description" content="Soy nada y todo.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/img/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
 <style>
-  *{box-sizing:border-box;}
-  html,body{margin:0;background:#0b0b0d;overscroll-behavior:none;}
-  ::-webkit-scrollbar{width:0;height:0;}
-  a{color:#d0d0d2;}a:hover{color:#fff;}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
   @keyframes ccflicker{0%,91%,100%{opacity:.55}92%{opacity:.85}94%{opacity:.4}96%{opacity:.75}}
-  @media(max-width:840px){.lab-side{display:none !important;}}
-  /* nav: las seis secciones caben en móvil sin scroll */
-  @media (max-width:640px){.cc-nav{overflow:visible!important;padding:5px!important;max-width:calc(100vw - 12px)!important;border-radius:14px!important;}.cc-nav>div{gap:0!important;}.cc-nav a{font-size:12px!important;padding:6px clamp(5px,2vw,9px)!important;border-radius:8px!important;}}
+  .lab{position:fixed;inset:0;overflow:hidden;background:var(--bg);color:#fff;font-family:var(--font);touch-action:none;}
+  .lab canvas{position:absolute;inset:0;display:block;width:100%;height:100%;}
+  .lab-scan{position:absolute;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0px,rgba(0,0,0,.32) 1px,transparent 1px,transparent 3px);opacity:.55;}
+  @media (prefers-reduced-motion:no-preference){.lab-scan{animation:ccflicker 7s infinite;}}
+  .lab-vig{position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%);}
 </style>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
-<div data-screen-label="Lab" onPointerMove="{{ onMove }}" onPointerDown="{{ onDown }}" onPointerLeave="{{ onLeave }}" style="--lab:{{ lab }};position:fixed;inset:0;overflow:hidden;background:#0b0b0d;color:#fff;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;touch-action:none;">
+<div class="lab" data-screen-label="Lab" style="--lab:{{ lab }};" onPointerMove="{{ onMove }}" onPointerDown="{{ onDown }}" onPointerLeave="{{ onLeave }}">
 
-  <!-- render surface -->
-  <canvas ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+  <h1 class="cc-sr-only">Lab — soy nada y todo</h1>
+  <canvas ref="{{ canvasRef }}" role="img" aria-label="Campo de partículas que forma las palabras SOY, NADA, Y, TODO y reacciona al puntero"></canvas>
 
-  <!-- ===== CRT scanlines ===== -->
   <sc-if value="{{ scan }}" hint-placeholder-val="{{ true }}">
-    <div style="position:absolute;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0px,rgba(0,0,0,.32) 1px,transparent 1px,transparent 3px);animation:ccflicker 7s infinite;"></div>
-    <div style="position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%);"></div>
+    <div class="lab-scan" aria-hidden="true"></div>
+    <div class="lab-vig" aria-hidden="true"></div>
   </sc-if>
 
-  <!-- corner labels -->
-  <div class="lab-side" style="position:fixed;top:24px;left:24px;z-index:40;animation:fadein .6s ease both;">
-    
-    
-  </div>
-  
-  
-  
-
-  <!-- ===== NAV ===== -->
-  <div class="cc-nav" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 28px);display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:7px 8px;border-radius:16px;background:rgba(20,20,24,.5);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 48px rgba(0,0,0,.22);border:none;">
-    <div style="display:flex;flex-wrap:nowrap;gap:6px;flex:none;white-space:nowrap;">
-      <a href="Cupertinocorp Home.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Inicio</a>
-      <a href="Feed.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Feed</a>
-      <a href="Photography.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Imágenes</a>
-      <a href="Audio.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Sonidos</a>
-      <a href="Expo.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Expo</a>
-      <a href="Blog.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Blog</a>
-    </div>
-  </div>
+  <nav class="cc-nav cc-noscrollbar" aria-label="Principal">
+    <a href="Cupertinocorp Home.dc.html">Inicio</a>
+    <a href="Feed.dc.html">Feed</a>
+    <a href="Photography.dc.html">Imágenes</a>
+    <a href="Audio.dc.html">Sonidos</a>
+    <a href="Expo.dc.html">Expo</a>
+    <a href="Blog.dc.html">Blog</a>
+  </nav>
 
 </div>
 </x-dc>
@@ -68,6 +55,8 @@ class Component extends DCLogic {
   componentDidMount() {
     this._onResize = () => this._resize();
     window.addEventListener('resize', this._onResize);
+    // Con «reducir movimiento» las partículas no ondulan ni cambian de palabra solas.
+    this._rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this._maskDirty = true; });
     this._raf = requestAnimationFrame((t) => this._loop(t));
   }
@@ -96,16 +85,12 @@ class Component extends DCLogic {
     el.width = Math.round(w * d); el.height = Math.round(h * d);
     this.cx.setTransform(d, 0, 0, d, 0, 0);
     this.W = w; this.H = h;
-    if (this.resRef) this.resRef.textContent = w + '×' + h;
     this._buildField();
     this._maskDirty = true;
   }
 
   _loop(t) {
     this._raf = requestAnimationFrame((tt) => this._loop(tt));
-    const dt = Math.min(50, t - (this._pt || t)); this._pt = t;
-    this._fc = (this._fc || 0) + 1; this._ft = (this._ft || 0) + dt;
-    if (this._ft >= 1000) { if (this.fpsRef) this.fpsRef.textContent = String(this._fc); this._fc = 0; this._ft = 0; }
     if (!this.cx || !this.W) return;
     this._drawField(t);
   }
@@ -156,7 +141,7 @@ class Component extends DCLogic {
     const cx = this.cx, w = this.W, h = this.H;
     if (this._maskDirty) this._sampleMask();
     if (!this._wt) this._wt = t;
-    if (t - this._wt > 3800) { this._wt = t; this._wi = (this._wi || 0) + 1; this._maskDirty = true; }
+    if (!(this._rm && this._rm.matches) && t - this._wt > 3800) { this._wt = t; this._wi = (this._wi || 0) + 1; this._maskDirty = true; }
     cx.fillStyle = '#0b0b0d'; cx.fillRect(0, 0, w, h);
     const ps = this.ps || [];
     const k = 0.045, damp = 0.88;
@@ -180,7 +165,7 @@ class Component extends DCLogic {
       }
       p.vx *= damp; p.vy *= damp; p.x += p.vx; p.y += p.vy;
       p.la += (p.lit - p.la) * 0.07;
-      const wob = Math.sin(tt * 1.4 + p.hx * 0.011 + p.hy * 0.013);
+      const wob = (this._rm && this._rm.matches) ? 0 : Math.sin(tt * 1.4 + p.hx * 0.011 + p.hy * 0.013);
       const disp = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy);
       const en = Math.min(1, disp * 0.06);
       const sz = 1.6 + p.la * 1.9 + en * 1.6;
@@ -196,7 +181,6 @@ class Component extends DCLogic {
   // ---------- pointer ----------
   _onMove = (e) => {
     this._px = e.clientX; this._py = e.clientY;
-    if (this.ptrRef) this.ptrRef.textContent = Math.round(e.clientX) + ',' + Math.round(e.clientY);
   };
   _onDown = (e) => {
     this._px = e.clientX; this._py = e.clientY;
@@ -211,10 +195,6 @@ class Component extends DCLogic {
       scan: this.props.scanlines ?? true,
       canvasRef: this._canvasRef,
       onMove: this._onMove, onDown: this._onDown, onLeave: this._onLeave,
-      hint: 'ARRASTRA PARA PERTURBAR · CLIC PARA DETONAR',
-      fpsRef: (el) => { this.fpsRef = el; },
-      resRef: (el) => { this.resRef = el; if (el && this.W) el.textContent = this.W + '×' + this.H; },
-      ptrRef: (el) => { this.ptrRef = el; },
     };
   }
 }

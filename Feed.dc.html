@@ -1,65 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feed — Cupertino Corp</title>
+<meta name="description" content="Notas, fotos y vídeos recientes de Cupertino Corp.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/img/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>html,body{overscroll-behavior:none;}</style>
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
 <style>
-  *{box-sizing:border-box;}
-  html,body{margin:0;background:#0b0b0d;}
-  ::-webkit-scrollbar{width:0;height:0;}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  /* nav: las seis secciones caben en móvil sin scroll */
-  @media (max-width:640px){.cc-nav{overflow:visible!important;padding:5px!important;max-width:calc(100vw - 12px)!important;border-radius:14px!important;}.cc-nav>div{gap:0!important;}.cc-nav a{font-size:12px!important;padding:6px clamp(5px,2vw,9px)!important;border-radius:8px!important;}}
+  .fd-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(16px,2.4vw,22px);max-width:560px;margin:0 auto;padding:clamp(22px,4vw,34px) clamp(14px,4vw,22px) 132px;list-style:none;}
+  .fd-end{text-align:center;padding-top:14px;font:400 11px var(--font);letter-spacing:.06em;color:rgba(255,255,255,.35);}
 </style>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
-<div style="--accent:{{ accent }};--grid:{{ grid }};position:relative;min-height:100dvh;background:#0b0b0d;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;overflow-x:clip;">
+<div class="cc-page" style="--accent:{{ accent }};--grid:{{ grid }};">
 
-  <!-- ambient backdrop -->
-  <div style="position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:0;pointer-events:none;">
-    <video id="bgvid" src="assets/img/london.mp4" poster="assets/img/london-poster.jpg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;"></video>
-    <div style="position:absolute;inset:0;background:radial-gradient(130% 100% at 30% -10%,rgba(0,0,0,.2),rgba(0,0,0,.82) 80%);"></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(var(--grid,rgba(255,255,255,.05)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(255,255,255,.05)) 1px,transparent 1px);background-size:clamp(34px,4vw,48px) clamp(34px,4vw,48px);"></div>
+  <div class="cc-backdrop" aria-hidden="true">
+    <video ref="{{ bgRef }}" poster="assets/img/london-poster.jpg" muted loop playsinline preload="none"></video>
+    <div class="cc-vignette"></div>
+    <div class="cc-grid"></div>
   </div>
-  <div style="position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent);pointer-events:none;z-index:0;"></div>
+  <div class="cc-glow" aria-hidden="true"></div>
 
-  <!-- ===== NAV ===== -->
-  <div class="cc-nav" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 28px);display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:7px 8px;border-radius:16px;background:rgba(20,20,24,.5);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 48px rgba(0,0,0,.22);border:none;">
-    <div style="display:flex;flex-wrap:nowrap;gap:6px;flex:none;white-space:nowrap;">
-      <a href="Cupertinocorp Home.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Inicio</a>
-      <a href="Feed.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#0b0b0c;text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;background:var(--accent,#d0d0d2);">Feed</a>
-      <a href="Photography.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Imágenes</a>
-      <a href="Audio.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Sonidos</a>
-      <a href="Expo.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Expo</a>
-      <a href="Blog.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Blog</a>
-    </div>
-  </div>
+  <nav class="cc-nav cc-noscrollbar" aria-label="Principal">
+    <a href="Cupertinocorp Home.dc.html">Inicio</a>
+    <a href="Feed.dc.html" aria-current="page">Feed</a>
+    <a href="Photography.dc.html">Imágenes</a>
+    <a href="Audio.dc.html">Sonidos</a>
+    <a href="Expo.dc.html">Expo</a>
+    <a href="Blog.dc.html">Blog</a>
+  </nav>
 
-  <!-- ===== HEADER (matches other pages) ===== -->
-  <div style="position:relative;z-index:1;padding:108px clamp(18px,5vw,64px) 0;">
-    <div style="display:flex;align-items:baseline;gap:16px;">
-      <h1 style="margin:0;font:600 clamp(28px,3.2vw,44px)/1.05 -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;">Feed</h1>
-    </div>
-  </div>
+  <main>
+    <header class="cc-header"><h1 class="cc-h1">Feed</h1></header>
 
-  <!-- ===== FEED (single column) ===== -->
-  <div style="position:relative;z-index:1;max-width:560px;margin:0 auto;padding:clamp(22px,4vw,34px) clamp(14px,4vw,22px) 132px;display:flex;flex-direction:column;gap:clamp(16px,2.4vw,22px);">
-    <sc-for list="{{ posts }}" as="p" hint-placeholder-count="5">
-      <div style="animation:fadein .5s ease both;">
-        <dc-import name="FeedPost" data="{{ p }}" hint-size="100%,420px"></dc-import>
-      </div>
-    </sc-for>
-    <div style="text-align:center;padding-top:14px;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.3;">— FIN DEL FEED —</div>
-  </div>
+    <ol class="fd-list" aria-label="Publicaciones">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="5">
+        <li class="cc-fadein">
+          <dc-import name="FeedPost" data="{{ p }}" hint-size="100%,420px"></dc-import>
+        </li>
+      </sc-for>
+      <li class="fd-end" aria-hidden="true">— FIN DEL FEED —</li>
+    </ol>
+  </main>
 
 </div>
 </x-dc>
@@ -70,44 +61,48 @@
 }">
 class Component extends DCLogic {
   state = { playingId: null };
-
-  // El contenido se carga desde content/feed.json (editable con el CMS).
-  posts = [];
+  posts = [];   // se carga desde content/feed.json (editable con el CMS)
 
   async componentDidMount() {
     try {
-      const res = await fetch('content/feed.json', { cache: 'no-store' });
+      const res = await fetch('content/feed.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       this.posts = data.posts || [];
       this.forceUpdate();
     } catch (e) { console.warn('feed data load failed', e); }
-    const v = document.getElementById('bgvid');
-    if (v) { v.muted = true; v.volume = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
   }
 
-  play = (id, e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ playingId: id }); };
-  stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ playingId: null }); };
+  // Vídeo de fondo: no se descarga si el usuario prefiere menos movimiento (queda el póster).
+  bgRef = (v) => {
+    if (!v || v === this._bg) return;
+    this._bg = v;
+    v.muted = true; v.defaultMuted = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.src = 'assets/img/london.mp4';
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  };
+
+  play = (id) => this.setState({ playingId: id });
 
   renderVals() {
     const accentMap = { 'Silver': '#d0d0d2', 'Nothing red': '#ff3b30', 'None': 'rgba(255,255,255,0.88)' };
     const accent = accentMap[this.props.accent] ?? '#d0d0d2';
     const grid = (this.props.gridLines ?? true) ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0)';
-    const N = this.posts.length;
 
     const posts = this.posts.map((post) => {
       const kind = post.kind;
       const hasMedia = kind !== 'text';
+      const playing = this.state.playingId === post.id;
       return {
         id: post.id,
-        stamp: post.date + ' · ' + post.time,
-        tag: kind === 'video' ? 'VÍDEO' : (kind === 'image' ? 'FOTO' : 'NOTA'),
-        accent,
+        stamp: [post.date, post.time].filter(Boolean).join(' · '),
         isText: kind === 'text',
         isImage: kind === 'image',
         isVideo: kind === 'video',
         hasMedia,
-        hasCaption: hasMedia,
-        caption: post.caption,
+        hasCaption: hasMedia && !!post.caption,
+        caption: post.caption || '',
         location: post.location || '',
         hasLocation: !!post.location,
         padBottom: !post.location,
@@ -115,19 +110,12 @@ class Component extends DCLogic {
         poster: post.poster || '',
         videoSrc: post.video || 'assets/img/bg-index.mp4',
         aspect: post.aspect || '3 / 2',
-        playing: this.state.playingId === post.id,
-        notPlaying: this.state.playingId !== post.id,
-        onPlay: (e) => this.play(post.id, e),
-        onStop: (e) => this.stop(e),
-        onToggle: (e) => { const v = e && e.currentTarget; if (v) { if (v.paused) v.play(); else v.pause(); } },
-        onPause: (e) => { if (e && e.stopPropagation) e.stopPropagation(); const btn = e && e.currentTarget; const v = btn && btn.parentElement && btn.parentElement.querySelector('video'); const svg = btn && btn.querySelector('svg path'); if (v) { if (v.paused) { v.play(); if (svg) svg.setAttribute('d', 'M6 5h4v14H6zM14 5h4v14h-4z'); } else { v.pause(); if (svg) svg.setAttribute('d', 'M8 5v14l11-7z'); } } },
+        playing, notPlaying: !playing,
+        onPlay: () => this.play(post.id),
       };
     });
 
-    return {
-      accent, grid, posts,
-      countLabel: String(N).padStart(2, '0') + ' POSTS',
-    };
+    return { accent, grid, posts, bgRef: this.bgRef };
   }
 }
 </script>

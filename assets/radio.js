@@ -127,8 +127,10 @@
     if (idx + 1 < r.tracks.length || String(r.type).toUpperCase() === 'RADIO') loadIdx(idx + 1, true);
     else loadIdx(0, false);
   });
+  // Guardamos al salir u ocultar la pestaña. (Sin `beforeunload`: ese evento impide que el
+  // navegador guarde la página en la caché atrás/adelante y hace que «volver» recargue todo.)
   window.addEventListener('pagehide', function () { persist(true); });
-  window.addEventListener('beforeunload', function () { persist(true); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) persist(true); });
 
   // Algunos servidores (p. ej. `python3 -m http.server`) no admiten peticiones Range,
   // y entonces el navegador no puede saltar dentro de la canción (vuelve al 0:00).
@@ -255,8 +257,8 @@
 
   // Load the editable catalog and hot-swap it in. Falls back silently to the
   // built-in RELEASES above if the file is missing or malformed.
-  fetch('content/audio.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  fetch('content/audio.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       if (!d || !Array.isArray(d.releases) || !d.releases.length) return;
       var next = d.releases.map(function (r) {

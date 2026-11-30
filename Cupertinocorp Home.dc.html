@@ -1,99 +1,94 @@
 <!DOCTYPE html>
-<html style="background:#0b0b0d">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<style>html,body{background:#0b0b0d;margin:0;}@view-transition{navigation:auto;}::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
+<title>Cupertino Corp</title>
+<meta name="description" content="Cupertinocorp, un alias de Javier de Rojas. Imágenes, sonidos, exposiciones y diario.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/img/logo.png" type="image/png">
+<link rel="preload" as="image" href="assets/img/logo-trim.png" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<style>html,body{overscroll-behavior:none;}</style>
-<style>html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;}</style>
 <style>
-  *{box-sizing:border-box;}
-  html,body{margin:0;background:#0b0b0d;}
-  @supports(height:100dvh){body{min-height:100dvh;}}
-  ::-webkit-scrollbar{width:0;height:0;}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @keyframes mpeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-  @keyframes mppulse{0%,100%{opacity:.45}50%{opacity:1}}
-  @media(max-width:640px){.wordmark{text-align:center;}.wordmark>img{margin-left:auto;margin-right:auto;}.wordmark>div{margin-left:auto;margin-right:auto;}}
-  /* Vídeo de móvil: pantallas estrechas O dispositivos táctiles (aunque estén en horizontal o pidan «sitio de escritorio») */
+  .home-hero{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,12vh,128px) var(--gutter) clamp(40px,7vh,72px);}
+  .home-cols{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:center;justify-content:space-between;}
+  .wordmark{flex:1 1 440px;min-width:min(100%,440px);}
+  .wordmark img{display:block;width:clamp(230px,42vw,400px);height:auto;aspect-ratio:803/489;filter:drop-shadow(0 14px 40px rgba(0,0,0,.55));}
+  .wordmark p{width:clamp(230px,42vw,400px);margin:clamp(14px,2vh,22px) 0 0;font:400 clamp(11px,2.6vw,13px)/1.5 var(--font);letter-spacing:.06em;color:var(--text-3);}
+  @media (max-width:640px){.wordmark{text-align:center;}.wordmark img,.wordmark p{margin-inline:auto;}}
+
+  .now{flex:0 1 360px;min-width:min(100%,320px);padding:20px 22px;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.22);animation-delay:.2s;}
+  .now h2{margin:0 0 16px;font:600 14px var(--font);letter-spacing:.06em;}
+  .now dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px 16px;margin:0;}
+  .now dt{font:400 11px/1.6 var(--font);letter-spacing:.04em;color:var(--text-4);}
+  .now dd{margin:0;font:400 13px/1.45 var(--font);}
+  .now .upd{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--hairline);font:400 11px var(--font);letter-spacing:.04em;color:var(--text-4);}
+
+  /* Vídeo de móvil: pantallas estrechas O dispositivos táctiles */
   .bg-video{display:block;}
   .bg-video-mobile{display:none;}
   @media (max-width:640px), (hover:none) and (pointer:coarse){.bg-video-mobile{display:block;}.bg-video{display:none;}}
-  /* nav: las seis secciones caben en móvil sin scroll */
-  @media (max-width:640px){.cc-nav{overflow:visible!important;padding:5px!important;max-width:calc(100vw - 12px)!important;border-radius:14px!important;}.cc-nav>div{gap:0!important;}.cc-nav a{font-size:12px!important;padding:6px clamp(5px,2vw,9px)!important;border-radius:8px!important;}}
+  .home-bg{position:absolute;inset:0;z-index:0;background:var(--bg);}
+  .home-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .home-bg .cc-vignette{background:radial-gradient(130% 100% at 70% -10%,rgba(0,0,0,.1),rgba(0,0,0,.72) 80%);}
+
+  .home-foot{margin-top:auto;padding:0 var(--gutter) clamp(28px,4vh,40px);}
+  .home-foot p{margin:clamp(36px,6vh,64px) 0 0;padding-top:22px;border-top:1px solid var(--hairline);}
 </style>
-<script src="assets/radio.js?v=3"></script>
+<script src="assets/radio.js?v=4"></script>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
-<div style="--accent:{{ accent }};--glass:{{ glass }};--grid:{{ grid }};position:relative;min-height:100dvh;display:flex;flex-direction:column;background:#0b0b0d;font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;overflow-x:clip;">
+<div class="cc-page" style="--accent:{{ accent }};--glass:{{ glass }};--grid:{{ grid }};display:flex;flex-direction:column;">
 
-  <!-- fixed photographic backdrop -->
-  <div style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;background:#0b0b0d;">
-    <video ref="{{ mobileVidRef }}" class="bg-video-mobile" poster="assets/img/bg-life-mobile-poster.jpg" muted loop playsinline preload="none" onEnded="{{ replayBg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;background:#0b0b0d url('assets/img/bg-life-mobile-poster.jpg') center/cover no-repeat;"></video>
-    <video ref="{{ desktopVidRef }}" class="bg-video" poster="assets/img/bg-index-firstframe.jpg" muted loop playsinline preload="none" onEnded="{{ replayBg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;background:#0b0b0d url('assets/img/bg-index-firstframe.jpg') center/cover no-repeat;"></video>
-    <div style="position:absolute;inset:0;background:radial-gradient(130% 100% at 70% -10%,rgba(0,0,0,.1),rgba(0,0,0,.72) 80%);"></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(var(--grid,rgba(255,255,255,.05)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(255,255,255,.05)) 1px,transparent 1px);background-size:clamp(34px,4vw,48px) clamp(34px,4vw,48px);"></div>
+  <!-- fondo fotográfico (solo se descarga el clip que corresponde al dispositivo) -->
+  <div class="home-bg" aria-hidden="true">
+    <video ref="{{ mobileVidRef }}" class="bg-video-mobile" poster="assets/img/bg-life-mobile-poster.jpg" muted loop playsinline preload="none" style="background:var(--bg) url('assets/img/bg-life-mobile-poster.jpg') center/cover no-repeat;"></video>
+    <video ref="{{ desktopVidRef }}" class="bg-video" poster="assets/img/bg-index-firstframe.jpg" muted loop playsinline preload="none" style="background:var(--bg) url('assets/img/bg-index-firstframe.jpg') center/cover no-repeat;"></video>
+    <div class="cc-vignette"></div>
+    <div class="cc-grid"></div>
   </div>
 
-  <!-- ===== NAV ===== -->
-  <div class="cc-nav" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 28px);display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:7px 8px;border-radius:16px;background:var(--glass,rgba(20,20,24,.5));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 10px 48px rgba(0,0,0,.22);border:none;">
-    <div style="display:flex;flex-wrap:nowrap;gap:6px;flex:none;white-space:nowrap;">
-      <a href="Cupertinocorp Home.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#0b0b0c;text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;background:var(--accent,#d0d0d2);">Inicio</a>
-      <a href="Feed.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Feed</a>
-      <a href="Photography.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Imágenes</a>
-      <a href="Audio.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Sonidos</a>
-      <a href="Expo.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Expo</a>
-      <a href="Blog.dc.html" style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;">Blog</a>
-    </div>
-  </div>
+  <nav class="cc-nav cc-noscrollbar" aria-label="Principal">
+    <a href="Cupertinocorp Home.dc.html" aria-current="page">Inicio</a>
+    <a href="Feed.dc.html">Feed</a>
+    <a href="Photography.dc.html">Imágenes</a>
+    <a href="Audio.dc.html">Sonidos</a>
+    <a href="Expo.dc.html">Expo</a>
+    <a href="Blog.dc.html">Blog</a>
+  </nav>
 
-  <!-- ===== HERO ===== -->
-  <div style="position:relative;z-index:1;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,12vh,128px) clamp(18px,5vw,64px) clamp(40px,7vh,72px);">
+  <main class="home-hero">
+    <div class="home-cols">
 
-    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start;justify-content:space-between;">
-
-      <!-- wordmark + intro -->
-      <div class="wordmark" style="flex:1 1 440px;min-width:min(100%,440px);align-self:center;animation:fadein .6s ease both;">
-        <img src="assets/img/logo-trim.png" alt="Cupertino Corp" style="display:block;width:clamp(230px,42vw,400px);height:auto;filter:drop-shadow(0 14px 40px rgba(0,0,0,.55));">
-        <div style="width:clamp(230px,42vw,400px);font:400 clamp(11px,2.6vw,13px) -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;opacity:.6;margin-top:clamp(14px,2vh,22px);line-height:1.5;">CUPERTINOCORP, UN ALIAS DE JAVIER DE ROJAS</div>
+      <div class="wordmark cc-fadein">
+        <h1 style="margin:0;"><img src="assets/img/logo-trim.png" alt="Cupertino Corp" width="803" height="489" fetchpriority="high"></h1>
+        <p>CUPERTINOCORP, UN ALIAS DE JAVIER DE ROJAS</p>
       </div>
 
-      <!-- radio + NOW column -->
-      <div style="flex:0 1 360px;min-width:min(100%,320px);align-self:center;display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px);">
-
-      <!-- NOW -->
-      <div style="padding:20px 22px;border-radius:18px;color:#fff;background:var(--glass,rgba(20,20,24,.5));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 16px 48px rgba(0,0,0,.22);animation:fadein .6s ease .2s both;border:none;">
-        <div style="font-family:-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:16px;">AHORA</div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;gap:16px;flex-wrap:wrap;"><span style="width:104px;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.45;letter-spacing:.04em;">ESCUCHANDO</span><span style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;flex:1;">{{ now.escuchando }}</span></div>
-          <div style="display:flex;gap:16px;flex-wrap:wrap;"><span style="width:104px;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.45;letter-spacing:.04em;">LEYENDO</span><span style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;flex:1;">{{ now.leyendo }}</span></div>
-          <div style="display:flex;gap:16px;flex-wrap:wrap;"><span style="width:104px;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.45;letter-spacing:.04em;">VIENDO</span><span style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;flex:1;">{{ now.viendo }}</span></div>
-          <div style="display:flex;gap:16px;flex-wrap:wrap;"><span style="width:104px;font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.45;letter-spacing:.04em;">TRABAJANDO</span><span style="font:400 13px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;flex:1;opacity:.8;">{{ now.trabajando }}</span></div>
-        </div>
-        <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.4;letter-spacing:.04em;">ACTUALIZADO · {{ now.actualizado }}</div>
-      </div>
-
-      </div>
+      <section class="now cc-glass cc-fadein" aria-labelledby="now-title">
+        <h2 id="now-title">AHORA</h2>
+        <dl>
+          <dt>ESCUCHANDO</dt><dd>{{ now.escuchando }}</dd>
+          <dt>LEYENDO</dt><dd>{{ now.leyendo }}</dd>
+          <dt>VIENDO</dt><dd>{{ now.viendo }}</dd>
+          <dt>TRABAJANDO</dt><dd style="color:var(--text-2);">{{ now.trabajando }}</dd>
+        </dl>
+        <p class="upd">ACTUALIZADO · {{ now.actualizado }}</p>
+      </section>
 
     </div>
+  </main>
 
-  </div>
-
-  <!-- ===== FOOTER ===== -->
-  <div style="position:relative;z-index:1;margin-top:auto;padding:0 clamp(18px,5vw,64px) clamp(28px,4vh,40px);">
-    <!-- footer -->
-    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-items:center;margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgba(255,255,255,.12);">
-      <span style="font:400 11px -apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;opacity:.45;letter-spacing:.04em;">I am <a href="Lab.dc.html" title="" style="color:inherit;text-decoration:none;cursor:default;transition:color .5s ease,text-shadow .5s ease;" onMouseOver="this.style.color='#ff3b30';this.style.textShadow='0 0 12px rgba(255,59,48,.7)';" onMouseOut="this.style.color='inherit';this.style.textShadow='none';">nothing</a> and everything</span>
-    </div>
-  </div>
+  <footer class="cc-footer home-foot">
+    <p>I am <a class="cc-egg" href="Lab.dc.html">nothing</a> and everything</p>
+  </footer>
 
 </div>
 </x-dc>
@@ -103,11 +98,11 @@
   &quot;glassTint&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Smoke&quot;, &quot;options&quot;: [&quot;Smoke&quot;, &quot;Clear&quot;, &quot;Ink&quot;], &quot;tsType&quot;: &quot;string&quot; },
   &quot;gridLines&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }
 }">
-class Component extends DCLogic {
-  state = { tick: 0 };
+const MOBILE_MQ = '(max-width:640px), (hover:none) and (pointer:coarse)';
+const CLIP = { mobile: 'assets/img/bg-life-mobile-c.mp4?v=2', desktop: 'assets/img/bg-index.mp4?v=2' };
 
-  // Sección "NOW" del home. Editable desde content/home.json (CMS). Estos valores
-  // son el respaldo por si el archivo no cargara.
+class Component extends DCLogic {
+  // Sección "AHORA". Editable desde content/home.json (CMS); esto es el respaldo.
   now = {
     escuchando: 'Inferno — Boards of Canada',
     leyendo: 'Arte — Yasmina Reza',
@@ -117,117 +112,73 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
-    fetch('content/home.json', { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((d) => { if (d && d.now) { this.now = Object.assign({}, this.now, d.now); this.forceUpdate(); } })
+    this._ac = new AbortController();
+    fetch('content/home.json', { cache: 'no-cache', signal: this._ac.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.now) { this.now = { ...this.now, ...d.now }; this.forceUpdate(); } })
       .catch(() => {});
-    const attach = (r) => {
-      this.radio = r;
-      this.unsub = r.subscribe(() => this.setState(s => ({ tick: s.tick + 1 })));
-      this.forceUpdate();
-    };
-    if (window.__ccRadio) attach(window.__ccRadio);
-    else this._iv = setInterval(() => { if (window.__ccRadio) { clearInterval(this._iv); this._iv = null; attach(window.__ccRadio); } }, 60);
+
+    this._mq = window.matchMedia(MOBILE_MQ);
+    this._reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this._onMq = () => this._syncVideos();
+    this._mq.addEventListener('change', this._onMq);
+    this._reduce.addEventListener('change', this._onMq);
+    // Si el navegador bloquea el autoplay (p. ej. ahorro de batería en iOS), arranca al primer toque
+    // o al volver a la pestaña.
+    this._kick = () => this._playActive();
+    window.addEventListener('pointerdown', this._kick, { once: true, passive: true });
+    this._onVis = () => { if (!document.hidden) this._playActive(); };
+    document.addEventListener('visibilitychange', this._onVis);
+    this._syncVideos();
   }
+
   componentWillUnmount() {
-    if (this.unsub) this.unsub();
-    if (this._iv) clearInterval(this._iv);
-    if (this._mq && this._mqHandler) this._mq.removeEventListener('change', this._mqHandler);
+    this._ac?.abort();
+    this._mq?.removeEventListener('change', this._onMq);
+    this._reduce?.removeEventListener('change', this._onMq);
+    window.removeEventListener('pointerdown', this._kick);
+    document.removeEventListener('visibilitychange', this._onVis);
   }
 
-  // Load ONLY the video that matches the current viewport, so a phone never
-  // downloads the heavy desktop clip (and vice-versa). Poster shows instantly.
-  _maybeLoad(el, src, isMobile) {
-    if (!el || el.dataset.ccLoaded) return;
-    const wantMobile = window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse)').matches;
-    if (isMobile !== wantMobile) return;
-    el.dataset.ccLoaded = '1';
-    const tryPlay = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
-    // Reintenta en cuanto el vídeo puede reproducirse (play() justo tras load() a veces se pierde).
-    el.addEventListener('canplay', tryPlay, { once: true });
-    el.addEventListener('loadeddata', tryPlay, { once: true });
-    // Si el clip de este tamaño falla (no existe, códec), usa el otro clip como respaldo.
-    const fallback = isMobile ? 'assets/img/bg-index.mp4?v=2' : 'assets/img/bg-life-mobile-c.mp4?v=2';
-    el.addEventListener('error', () => {
-      // En móvil nunca caemos al vídeo de escritorio: mejor el póster que el clip equivocado.
-      if (isMobile || el.dataset.ccFallback) return;
-      el.dataset.ccFallback = '1';
-      el.src = fallback;
-      try { el.load(); } catch (e) {}
-      tryPlay();
-    }, { once: true });
-    // Si el navegador bloquea el autoplay (p. ej. ahorro de batería en iOS), arranca al primer toque.
-    if (!this._kick) {
-      this._kick = () => {
-        [this.mobileVid, this.desktopVid].forEach((v) => { if (v && v.src && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
-      };
-      window.addEventListener('pointerdown', this._kick, { once: true, passive: true });
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && this._kick) this._kick(); });
+  // Carga SOLO el clip que corresponde al viewport: un móvil nunca descarga el de escritorio.
+  // Con «reducir movimiento» se queda el póster estático.
+  _syncVideos() {
+    // matchMedia directo: los ref se llaman antes que componentDidMount.
+    const wantMobile = window.matchMedia(MOBILE_MQ).matches;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._load(this.mobileVid, CLIP.mobile, wantMobile && !still);
+    this._load(this.desktopVid, CLIP.desktop, !wantMobile && !still);
+  }
+
+  _load(el, src, active) {
+    if (!el) return;
+    if (!active) { if (!el.paused) el.pause(); return; }
+    if (!el.dataset.ccLoaded) {
+      el.dataset.ccLoaded = '1';
+      el.addEventListener('canplay', () => this._play(el), { once: true });
+      el.src = src;
     }
-    el.src = src;
-    try { el.load(); } catch (e) {}
-    tryPlay();
+    this._play(el);
   }
 
-  _watchViewport() {
-    if (this._mq) return;
-    this._mq = window.matchMedia('(max-width:640px), (hover:none) and (pointer:coarse)');
-    this._mqHandler = () => {
-      this._maybeLoad(this.mobileVid, 'assets/img/bg-life-mobile-c.mp4?v=2', true);
-      this._maybeLoad(this.desktopVid, 'assets/img/bg-index.mp4?v=2', false);
-    };
-    this._mq.addEventListener('change', this._mqHandler);
-  }
+  _play(el) { const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+  _playActive() { [this.mobileVid, this.desktopVid].forEach((v) => { if (v && v.src && v.paused && v.offsetParent !== null) this._play(v); }); }
 
-  fmt(s) {
-    s = Math.max(0, Math.floor(s || 0));
-    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  }
+  _prepVideo(el) { el.muted = true; el.defaultMuted = true; }
+
+  mobileVidRef = (el) => { if (!el || el === this.mobileVid) return; this._prepVideo(el); this.mobileVid = el; this._syncVideos(); };
+  desktopVidRef = (el) => { if (!el || el === this.desktopVid) return; this._prepVideo(el); this.desktopVid = el; this._syncVideos(); };
 
   renderVals() {
-    const r = this.radio;
-    const st = r ? r.getState() : { idx: 0, playing: false, pos: 0, dur: 0, durs: {} };
-    const cat = r ? r.catalog : [];
-    const { idx, playing, pos, dur } = st;
-    const rows = cat.map((t, i) => ({
-      n: String(i + 1).padStart(2, '0'), title: t.title, artist: t.artist,
-      durLabel: st.durs[i] ? this.fmt(st.durs[i]) : (i === idx ? this.fmt(dur) : '—:—'), active: i === idx,
-      onSel: () => r && r.select(i, true),
-    }));
-    const wave = Array.from({ length: 40 }, (_, i) => ({
-      h: 6 + Math.round((Math.sin(i * 0.9) * 0.5 + 0.5) * 50),
-    }));
-
     const accentMap = { 'Silver': '#d0d0d2', 'Nothing red': '#ff3b30', 'None': 'rgba(255,255,255,0.88)' };
     const tintMap = { 'Smoke': 'rgba(20,20,24,0.5)', 'Clear': 'rgba(32,32,38,0.32)', 'Ink': 'rgba(8,8,10,0.62)' };
-    const accent = accentMap[this.props.accent] ?? '#d0d0d2';
-    const glass = tintMap[this.props.glassTint] ?? 'rgba(20,20,24,0.5)';
-    const grid = (this.props.gridLines ?? true) ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0)';
-
     return {
       now: this.now,
-      rows, wave, playing,
-      posLabel: this.fmt(pos), durLabel: this.fmt(dur),
-      progress: Math.min(100, dur ? (pos / dur) * 100 : 0) + '%',
-      playGlyph: playing ? '❚❚' : '▶',
-      toggle: () => r && r.toggle(),
-      next: () => r && r.next(true),
-      prev: () => r && r.prev(true),
-      seek: (e) => { if (!r) return; const b = e.currentTarget.getBoundingClientRect(); r.seekFraction((e.clientX - b.left) / b.width); },
-      accent, glass, grid,
-      replayBg: (e) => { const v = e.currentTarget; v.currentTime = 0; v.play(); },
-      mobileVidRef: (el) => {
-        if (!el) return;
-        el.muted = true; el.defaultMuted = true; el.volume = 0;
-        this.mobileVid = el; this._watchViewport();
-        this._maybeLoad(el, 'assets/img/bg-life-mobile-c.mp4?v=2', true);
-      },
-      desktopVidRef: (el) => {
-        if (!el) return;
-        el.muted = true; el.defaultMuted = true; el.volume = 0;
-        this.desktopVid = el; this._watchViewport();
-        this._maybeLoad(el, 'assets/img/bg-index.mp4?v=2', false);
-      },
+      accent: accentMap[this.props.accent] ?? '#d0d0d2',
+      glass: tintMap[this.props.glassTint] ?? 'rgba(20,20,24,0.5)',
+      grid: (this.props.gridLines ?? true) ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0)',
+      mobileVidRef: this.mobileVidRef,
+      desktopVidRef: this.desktopVidRef,
     };
   }
 }

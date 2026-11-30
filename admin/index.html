@@ -8,6 +8,9 @@
 </head>
 <body>
   <!-- Sveltia CMS -->
-  <script src="https://unpkg.com/@sveltia/cms@0.170.5/dist/sveltia-cms.js"></script>
+  <!-- Versión fijada + Subresource Integrity: si el archivo de la CDN cambiara, el navegador no lo ejecuta.
+       Al actualizar Sveltia, recalcula el hash:
+       curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <script src="https://unpkg.com/@sveltia/cms@0.170.5/dist/sveltia-cms.js" integrity="sha384-eixq6Z+VtckGbU8pUKhcVVBEEzqiR7wmwwj7VGBKcdOr0c2hhE+/HIs/uhuNHkzZ" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
