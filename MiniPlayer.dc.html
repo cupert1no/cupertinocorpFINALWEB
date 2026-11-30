@@ -65,7 +65,7 @@
     .mp-sheet{left:0;right:0;width:100%;max-height:calc(100dvh - 12px);}
   }
 </style>
-<script src="assets/radio.js?v=4"></script>
+<script src="assets/radio.js?v=5"></script>
 </helmet>
 
 <div style="display:contents;font-family:var(--font);color:#fff;">
@@ -125,7 +125,7 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 460, &quot;height&quot;: 820 } }">
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 460, &quot;height&quot;: 820 }, &quot;hideIdle&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot; } }">
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const spoken = (s) => { s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s / 60), r = s % 60; return (m ? m + (m === 1 ? ' minuto ' : ' minutos ') : '') + r + (r === 1 ? ' segundo' : ' segundos'); };
 
@@ -202,6 +202,9 @@ class Component extends DCLogic {
     const durs = ready ? (st.durs || {}) : {};
     const vol = ready ? st.vol : 0.8;
     const open = this.state.open;
+    // hideIdle: solo se muestra si hay algo sonando o una pista a medias (p. ej. en Inicio).
+    const active = playing || pos > 0;
+    const show = ready && (!this.props.hideIdle || active || open);
 
     const songs = cat.map((t, i) => {
       const isCur = i === idx;
@@ -214,7 +217,7 @@ class Component extends DCLogic {
       };
     });
     return {
-      pillVis: ready ? 'visible' : 'hidden',
+      pillVis: show ? 'visible' : 'hidden',
       sheetInert: open ? undefined : '',
       expanded: open ? 'true' : 'false',
       openLabel: 'Abrir reproductor: ' + (track.title || ''),

@@ -40,8 +40,10 @@
 
   .home-foot{margin-top:auto;padding:0 var(--gutter) clamp(28px,4vh,40px);}
   .home-foot p{margin:clamp(36px,6vh,64px) 0 0;padding-top:22px;border-top:1px solid var(--hairline);}
+  /* hueco para el mini reproductor flotante en móvil */
+  @media (max-width:760px){.home-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom));}}
 </style>
-<script src="assets/radio.js?v=4"></script>
+<script src="assets/radio.js?v=5"></script>
 <script src="assets/page-transition.js"></script>
 </helmet>
 
@@ -91,6 +93,7 @@
   </footer>
 
 </div>
+<dc-import name="MiniPlayer" hide-idle="{{ true }}" hint-size="0,0"></dc-import>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{
   &quot;$preview&quot;: { &quot;width&quot;: 1400, &quot;height&quot;: 900 },

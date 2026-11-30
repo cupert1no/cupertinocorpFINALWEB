@@ -70,15 +70,18 @@
   // catalog — which briefly used dscf0594.jpg for every "RADIO" release — before
   // the real Sveltia data is in.
   var catalogReady = false;
+  var wantResume = false;        // estaba sonando en la página anterior y el autoplay aún no ha podido
 
   function tracks() { return RELEASES[relIdx].tracks; }
   function cur() { return tracks()[idx]; }
   function durKey() { return relIdx + ':' + idx; }
 
+  // OJO: no se asigna `src` ni se reproduce nada hasta tener el catálogo real
+  // (content/audio.json). Antes se arrancaba con el catálogo de repuesto y los índices
+  // guardados apuntaban a otra pista: sonaba una canción mientras la UI mostraba otra.
   var audio = new Audio();
   audio.preload = 'metadata';
   audio.volume = vol;
-  audio.src = cur().src;
 
   var listeners = new Set();
   var msKey = '';
@@ -100,13 +103,15 @@
 
   var lastSave = 0;
   function persist(force) {
+    if (!catalogReady) return;     // no pisar lo guardado con el estado del catálogo de repuesto
     var now = Date.now();
     if (!force && now - lastSave < 1200) return;
     lastSave = now;
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        relIdx: relIdx, idx: idx, pos: audio.currentTime || 0,
-        vol: vol, accent: accent, playing: !audio.paused
+        relIdx: relIdx, idx: idx, pos: audio.currentTime || pendingSeek || 0,
+        relId: RELEASES[relIdx].id, src: cur().src,
+        vol: vol, accent: accent, playing: !audio.paused || wantResume
       }));
     } catch (e) {}
   }
@@ -160,6 +165,7 @@
     var t = tracks();
     idx = (i % t.length + t.length) % t.length;
     pendingSeek = 0;
+    wantResume = false;
     audio.src = t[idx].src;
     persist(true);
     if (play) audio.play().catch(noop);
@@ -169,6 +175,7 @@
   function selectRelease(ri, play) {
     ri = (ri % RELEASES.length + RELEASES.length) % RELEASES.length;
     openReq++;                       // signal the UI to surface the player
+    wantResume = false;
     if (ri === relIdx) {
       if (play) audio.play().catch(noop);
       emit();
@@ -222,9 +229,9 @@
     },
     subscribe: function (fn) { listeners.add(fn); return function () { listeners.delete(fn); }; },
     getAudioEl: function () { return audio; },
-    play:   function () { audio.play().catch(noop); },
-    pause:  function () { audio.pause(); },
-    toggle: function () { if (audio.paused) audio.play().catch(noop); else audio.pause(); },
+    play:   function () { wantResume = false; audio.play().catch(noop); },
+    pause:  function () { wantResume = false; audio.pause(); persist(true); },
+    toggle: function () { wantResume = false; if (audio.paused) audio.play().catch(noop); else audio.pause(); persist(true); },
     select: function (i, play) { if (i === idx) { api.toggle(); } else { loadIdx(i, play !== false); } },
     selectRelease: selectRelease,
     next:   function (play) { loadIdx(idx + 1, play !== false); },
@@ -240,9 +247,35 @@
     setAccent: function (a) { if (ACCENTS[a]) { accent = a; persist(true); emit(); } }
   };
 
-  // Best-effort resume: if the visitor was playing on the previous page, try to keep going.
-  // Browsers may block autoplay until the first interaction on this page — then it resumes on play().
-  if (saved.playing) { audio.play().catch(noop); }
+  // Recupera la pista guardada por id de lanzamiento + src (los índices cambian si se
+  // edita el catálogo en el CMS) y, si estaba sonando en la página anterior, sigue.
+  function restore() {
+    var ri = -1, ti = -1;
+    if (saved.relId) ri = RELEASES.findIndex(function (r) { return r.id === saved.relId; });
+    if (ri < 0 && !saved.relId) ri = Math.min(RELEASES.length - 1, Math.max(0, saved.relIdx | 0));
+    if (ri < 0) { ri = 0; ti = 0; saved.pos = 0; }
+    var tl = RELEASES[ri].tracks;
+    if (ti < 0 && saved.src) ti = tl.findIndex(function (t) { return t.src === saved.src; });
+    if (ti < 0 && !saved.src) ti = Math.min(tl.length - 1, Math.max(0, saved.idx | 0));
+    if (ti < 0) { ti = 0; saved.pos = 0; }
+    relIdx = ri; idx = ti;
+    pendingSeek = saved.pos || 0;
+    audio.src = cur().src;
+    if (saved.playing) {
+      // Si el navegador bloquea el autoplay, se reanuda con el primer toque/tecla en la página.
+      wantResume = true;
+      audio.play().then(function () { wantResume = false; }, function () {
+        // setTimeout: deja actuar antes al control pulsado (si fue «play/pausa», manda él).
+        var go = function () {
+          window.removeEventListener('click', go, true);
+          window.removeEventListener('keydown', go, true);
+          setTimeout(function () { if (wantResume) { wantResume = false; audio.play().catch(noop); } }, 0);
+        };
+        window.addEventListener('click', go, true);
+        window.addEventListener('keydown', go, true);
+      });
+    }
+  }
 
   window.__ccRadio = api;
 
@@ -268,20 +301,14 @@
           tracks: (r.tracks || []).map(function (t) { return { title: t.title, artist: t.artist, src: t.src }; })
         };
       }).filter(function (r) { return r.tracks.length; });
-      if (!next.length) return;
-      RELEASES = next;
-      relIdx = Math.min(RELEASES.length - 1, Math.max(0, relIdx));
-      idx = Math.min(RELEASES[relIdx].tracks.length - 1, Math.max(0, idx));
-      // Only realign the source if playback hasn't started yet, to avoid interrupting audio.
-      if (audio.paused && (audio.currentTime || 0) === 0) {
-        try { audio.src = cur().src; } catch (e) {}
-      }
+      if (next.length) RELEASES = next;
     })
     .catch(function () {})
     .then(function () {
       // Runs after the try/catch above either way: the real catalog is in, or we're
       // sticking with the built-in fallback for good. Either way pages can now render.
       catalogReady = true;
+      restore();
       emit();
     });
 })();
